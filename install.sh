@@ -15,7 +15,7 @@ if [[ $(uname -s) == Darwin ]]; then
   for b in /opt/homebrew/bin/brew /usr/local/bin/brew; do
     [[ -x $b ]] && { eval "$("$b" shellenv)"; break; }
   done
-  brew install zsh tmux stow git curl uv rust zoxide pueue zsh-patina
+  brew install zsh tmux stow git curl uv rust zoxide pueue zsh-patina cmake
 else
   export PATH="$HOME/.local/bin:$PATH"
   # Skip apt's zsh (5.8.1 on Ubuntu 22.04) if one is already on PATH, e.g. a source build in ~/.local
