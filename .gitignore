@@ -1,3 +1,5 @@
 .zshrc.local
+nvim/.config/nvim/lua/config/local.lua
+nvim/.config/nvim/lua/plugins/local.lua
 *.bak
 .DS_Store
