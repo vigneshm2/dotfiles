@@ -3,4 +3,8 @@ alias puf='pueue follow'
 alias pus='pueue status columns=id,status,label,dependencies,start,end'
 alias uvr='uv run'
 alias ta='tmux a -t'
+if (( $+commands[nvim] )); then
+  alias vim=nvim vi=nvim
+  YSU_IGNORED_ALIASES+=(vim vi)   # stop you-should-use nagging about these
+fi
 alias ls="${${aliases[ls]:-ls}% -alh} -alh"

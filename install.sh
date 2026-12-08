@@ -40,7 +40,7 @@ else
   die "Unsupported OS ($OS). install.sh currently only supports macOS and Ubuntu."
 fi
 
-# --- 1b. Neovim (official nightly tarball into ~/.local/nvim, or NVIM_BIN=/path/to/nvim)
+# --- 1b. Neovim (official latest stable tarball into ~/.local/nvim, or NVIM_BIN=/path/to/nvim)
 log "Neovim"
 if [[ -n ${NVIM_BIN:-} ]]; then
   [[ -x $NVIM_BIN ]] || die "NVIM_BIN='$NVIM_BIN' does not exist or is not executable."
@@ -59,9 +59,9 @@ elif ! have_modern_nvim; then
     *)             nvim_arch="" ;;
   esac
   if [[ -z $nvim_os || -z $nvim_arch ]]; then
-    die "Automatic Neovim nightly install only supports macOS and Ubuntu (x86_64/arm64); got $OS/$(uname -m). Install Neovim (>= 0.11) manually and re-run with NVIM_BIN=/path/to/nvim ./install.sh"
+    die "Automatic Neovim install only supports macOS and Ubuntu (x86_64/arm64); got $OS/$(uname -m). Install Neovim (>= 0.11) manually and re-run with NVIM_BIN=/path/to/nvim ./install.sh"
   fi
-  nvim_url="https://github.com/neovim/neovim/releases/download/nightly/nvim-${nvim_os}-${nvim_arch}.tar.gz"
+  nvim_url="https://github.com/neovim/neovim/releases/latest/download/nvim-${nvim_os}-${nvim_arch}.tar.gz"
   tmp_nvim="$(mktemp -d)"
   curl -fL "$nvim_url" -o "$tmp_nvim/nvim.tar.gz"
   [[ $nvim_os == macos ]] && xattr -c "$tmp_nvim/nvim.tar.gz" 2>/dev/null || true
