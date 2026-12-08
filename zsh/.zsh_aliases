@@ -3,3 +3,4 @@ alias puf='pueue follow'
 alias pus='pueue status columns=id,status,label,dependencies,start,end'
 alias uvr='uv run'
 alias ta='tmux a -t'
+alias ls="${${aliases[ls]:-ls}% -alh} -alh"

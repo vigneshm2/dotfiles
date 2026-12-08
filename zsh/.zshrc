@@ -1,8 +1,9 @@
 export LANG=en_US.UTF-8
 export LC_ALL=en_US.UTF-8
 export LC_CTYPE=en_US.UTF-8
-export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$HOME/dotfiles/bin:$PATH
-export EDITOR='vim'
+[[ -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv)"
+export PATH="$HOME/bin:$HOME/.local/bin:/usr/local/bin:${${(%):-%x}:A:h:h}/bin:$PATH"
+(( $+commands[nvim] )) && export EDITOR='nvim' || export EDITOR='vim'
 
 # Rust (cargo, rustc, zoxide, pueue)
 [[ -f $HOME/.cargo/env ]] && . "$HOME/.cargo/env"
@@ -14,7 +15,7 @@ export ZSH_PATINA_CONFIG_PATH="${${(%):-%x}:A:h}/patina.toml"   # resolves the s
 zstyle ':omz:update' mode auto
 ENABLE_CORRECTION="false"
 DISABLE_UNTRACKED_FILES_DIRTY="true"
-# you-should-use is cloned by install.sh; the rest ship with oh-my-zsh
+# you-should-use, zsh-autosuggestions, zsh-patina are cloned by install.sh; the rest ship with oh-my-zsh
 plugins=(
   git
   sudo

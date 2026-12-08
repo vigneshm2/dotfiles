@@ -7,6 +7,7 @@ DONE
 - zsh_aliases tracked (pueue, uvr)
 - tmux plugins: cmake/g++ + mem-cpu-load build, TPM install with a temp tmux server
 - source machine switched to stow
+- neovim (nightly tarball) + LazyVim config stowed, EDITOR=nvim with vim fallback
 
 TO DO
 - Delete stale ~/util (duplicate of bin/netron_view); check scripts for hardcoded paths
