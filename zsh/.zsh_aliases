@@ -2,6 +2,7 @@ alias pu='pueue'
 alias puf='pueue follow'
 alias pus='pueue status columns=id,status,label,dependencies,start,end'
 alias uvr='uv run'
+alias uvra='uv run --active'
 alias ta='tmux a -t'
 if (( $+commands[nvim] )); then
   alias vim=nvim vi=nvim

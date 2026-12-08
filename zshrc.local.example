@@ -1,9 +1,5 @@
 alias de='docker exec -it latest bash -c "cd /data/code && exec bash"'
 export NODE_EXTRA_CA_CERTS="$HOME/.local/certs/ti-ca-bundle.pem"
 export PATH="$HOME/.local/npm-global/bin:$PATH"
+export TORCH_INDEX_URL="https://download.pytorch.org/whl/cu126"
 
-# Added by ti-claude-code-install
-export PATH="$HOME/.local/npm-global/bin:$PATH"
-
-# Added by ti-claude-code-install
-export PATH="$HOME/.local/bin:$PATH"
