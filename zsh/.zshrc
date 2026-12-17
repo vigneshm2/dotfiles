@@ -34,6 +34,14 @@ alias hr='fc -R'
 unalias gap 2>/dev/null
 [[ -f ~/.zsh_aliases ]] && source ~/.zsh_aliases   # tracked: pueue, uvr
 
+#ssh-agent shared across shells
+export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.sock"
+ssh-add -l >/dev/null 2>&1
+if [ $? -eq 2 ]; then
+    rm -f "$SSH_AUTH_SOCK"
+    ssh-agent -a "$SSH_AUTH_SOCK" >/dev/null
+fi
+
 # Prompt: pure (cloned to ~/.zsh/pure by install.sh)
 fpath+=("$HOME/.zsh/pure")
 autoload -U promptinit; promptinit
